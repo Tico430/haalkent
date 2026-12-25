@@ -1,0 +1,16 @@
+:root { --tinta:#123c39; --fraca:#436561; --fundo:#f2f8f5; --linha:#c5dcd8; --cor:#076459; }
+.dupla { grid-template-columns: minmax(220px, .87fr) 2fr; gap: 5%; }
+section { padding-top:15px; }
+#modo button { flex:1; }
+#mapa { display:grid; grid-template-columns:repeat(17,1fr); gap:2px; padding:6px; background:#c8e1dc; border-radius:10px; }
+#mapa button { border-radius:3px; border:0; padding:0; min-height:0; aspect-ratio:1; color:white; font:700 clamp(.8rem,1.6vw,1.1rem) var(--mono); }
+#mapa button:hover { box-shadow:inset 0 0 0 2px var(--cor); }
+#mapa .parede,.legenda span:first-child:before { background:#254b46; }
+#mapa .visitado,.legenda span:nth-child(2):before { background:#7bdbc5; }
+#mapa .rota,.legenda span:last-child:before { background:#ffac4e; }
+#mapa .ponta { background:#006253; }
+#mapa .fim { background:#c15416; }
+.legenda { gap:1.2rem; font-size:.87rem; }
+.legenda span:before { content:''; display:inline-block; width:13px; height:13px; margin-right:6px; border-radius:3px; vertical-align:middle; }
+output { font:600 1rem/1.4 var(--mono); }
+@media(max-width:760px){.dupla{ display:flex; flex-direction:column; gap:20px; } .dupla>div{width:100%;order:-1} section{width:100%;padding:0} #mapa{gap:1px} }

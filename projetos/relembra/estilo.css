@@ -1,0 +1,15 @@
+:root { --fundo:#fcf5eb; --tinta:#482418; --fraca:#725347; --cor:#a3351a; --linha:#e3ccbc; }
+.largura { max-width:730px; }
+h1 { font-family:Georgia,serif; font-style:italic; }
+#reiniciar { background:none; border:0; text-decoration:underline; }
+progress { width:100%; accent-color:var(--cor); height:10px; }
+#carta { margin:24px 0 30px; display:grid; gap:18px; place-content:center; text-align:center; padding:7%; min-height:310px; border:1px solid #e7c7ae; border-radius:18px; background:#fffdf9; box-shadow:0 5px 0 -1px #ffead6,0 6px 0 #e7c7ae,0 11px 0 -2px #ffead6,0 12px 0 -1px #e7c7ae; overflow-wrap:anywhere; }
+#carta h2 { font:600 clamp(1.5rem,4vw,2.5rem)/1.2 Georgia,serif; }
+#carta small { font:600 .9rem var(--mono); color:var(--cor); }
+#resposta { font-size:1.15rem; white-space:pre-line; }
+#resposta:empty {display:none}
+#acoes { justify-content:center; }
+#acoes button { padding:.8rem 1.4rem; }
+details { margin-top:36px; padding-top:20px; border-top:1px solid var(--linha); }
+summary { cursor:pointer; }
+li { padding-block:12px; overflow-wrap:anywhere; border-bottom:1px solid var(--linha); }

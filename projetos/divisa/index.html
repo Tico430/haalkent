@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Divisa · Francisco</title>
+  <link rel="stylesheet" href="../base.css">
+  <link rel="stylesheet" href="estilo.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="barra">
+    <nav class="largura">
+      <a href="../">← Projetos</a>
+      <a href="https://github.com/Tico430/haalkent/tree/main/projetos/divisa">Código no GitHub ↗</a>
+    </nav>
+  </header>
+  <main class="largura">
+    <div class="topo">
+      <div><h1>Divisa</h1><p>Divida as despesas de um passeio por igual.</p></div>
+      <button id="limpar">Novo grupo</button>
+    </div>
+    <div class="dupla">
+      <div class="pilha">
+        <form id="pessoas" class="pilha painel">
+          <h2>Quem participou?</h2>
+          <div class="linha"><input id="pessoa" aria-label="Nome" placeholder="Nome" required maxlength="30"><button>Incluir</button></div>
+          <div id="nomes" class="linha"></div>
+        </form>
+        <form id="gasto" class="painel pilha">
+          <h2>Nova despesa</h2>
+          <label>Quem pagou<select required></select></label>
+          <label>Descrição<input id="descricao" maxlength="55" required placeholder="Ex. Transporte"></label>
+          <label>Valor (R$)<input id="valor" inputmode="decimal" placeholder="0,00" required></label>
+          <button class="primario">Adicionar despesa</button>
+        </form>
+      </div>
+      <div class="pilha">
+        <div id="resumo" class="painel pilha">
+          <div class="entre"><div>Total do grupo<strong></strong></div><button id="copiar">Copiar acerto</button></div>
+          <p id="media"></p>
+          <div class="pilha" id="acerto"></div>
+        </div>
+        <section class="painel"><h2>Despesas</h2><ul></ul></section>
+        <p class="nota">Os nomes e gastos iniciais são exemplos. O botão “Novo grupo” limpa a lista.</p>
+      </div>
+    </div>
+  </main>
+  <p id="aviso" role="status"></p>
+</body>
+</html>

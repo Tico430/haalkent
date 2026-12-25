@@ -1,0 +1,16 @@
+:root { --fundo:#f7f9fb; --tinta:#153049; --fraca:#455f78; --linha:#d5dfe8; --cor:#1352cb; }
+#placar { background:#0d3156; border-radius:14px; display:grid; grid-template-columns:repeat(3,1fr); margin-bottom:25px; padding: 24px 0; }
+#placar p { color:#cfe5ff; padding-left:clamp(8px,3vw,44px); font-size:clamp(.78rem,2vw,1rem); }
+#placar p+p { border-left:1px solid #40648b; }
+#placar b { display:block; font: bold clamp(1.6rem,4vw,2.8rem) var(--mono); color:white; margin-top:6px; }
+#placar p:last-child b { color:#ffbd64; }
+label.linha input { width:18px; height:18px; }
+.rolagem { margin:15px 0 30px; background:white; border:1px solid var(--linha); border-radius:12px; }
+table { min-width:630px; }
+td:first-child { font-weight:600; overflow-wrap:anywhere; }
+td button { padding:.4rem .6rem; margin:2px; font-size:.83rem; }
+td span { background:#dcf7ec; color:#056044; border-radius:5px; padding:4px 8px; font-size:.82rem; }
+td .baixo { color:#8e4114; background:#ffedd3; }
+ul { margin-top:12px; padding:0; }
+li { padding:.7rem 0; border-bottom:1px solid var(--linha); overflow-wrap:anywhere; }
+[role=alert] { color:#a82d2d; }

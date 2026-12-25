@@ -1,0 +1,14 @@
+:root { --cor:#ffcf42; --sobre:#122f33; --tinta:#123d3e; --fraca:#3b595b; --linha:#c6dcda; --fundo:#f6faf9; }
+form.painel { background:#123d3e; color:white; align-items:end; }
+form label { flex:1; max-width:360px; min-width:180px; }
+select { color:var(--tinta); }
+.filtros { margin:26px 0 15px; }
+input[type=checkbox] { width:20px; height:20px; accent-color:#0b6956; }
+ul { list-style:none; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:14px; margin:18px 0; padding:0; }
+li.painel { padding:20px; }
+li h2 { font-size:1.14rem; max-width:75%; }
+li button { border:none; padding:.3rem; }
+li .codigo { font:1rem var(--mono); color:var(--fraca); }
+li .codigo:hover { text-decoration:underline; }
+li .estrela { width:35px; font-size:1.5rem; line-height:1; }
+#status { font-size:.92rem; }

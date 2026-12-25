@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trilha · Francisco</title>
+  <link rel="stylesheet" href="../base.css">
+  <link rel="stylesheet" href="estilo.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="barra">
+    <nav class="largura">
+      <a href="../">← Projetos</a>
+      <a href="https://github.com/Tico430/haalkent/tree/main/projetos/trilha">Código no GitHub ↗</a>
+    </nav>
+  </header>
+  <main class="largura">
+    <div class="topo">
+      <div><h1>Trilha</h1><p>Encontre o caminho mais curto de A até B.</p></div>
+      <div class="linha"><button id="exemplo">Mapa inicial</button><button id="limpar">Limpar</button></div>
+    </div>
+    <div class="dupla">
+      <section class="pilha">
+        <h2>Editar mapa</h2>
+        <div class="linha" id="modo">
+          <button aria-pressed="true">Parede</button><button aria-pressed="false">A</button><button aria-pressed="false">B</button>
+        </div>
+        <p>Toque no mapa para colocar ou retirar paredes. Selecione A ou B para mover as pontas.</p>
+        <button class="primario" id="resolver">Buscar caminho →</button>
+        <output role="status"></output>
+        <p class="nota">A busca em largura visita as casas por distância, sem diagonais. Cada passo tem o mesmo custo.</p>
+      </section>
+      <div class="pilha">
+        <div id="mapa" role="group" aria-label="Mapa editável"></div>
+        <div class="linha legenda"><span>Parede</span><span>Explorado</span><span>Rota</span></div>
+      </div>
+    </div>
+  </main>
+  <p id="aviso" role="status"></p>
+</body>
+</html>

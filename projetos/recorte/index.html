@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recorte CSV · Francisco</title>
+  <link rel="stylesheet" href="../base.css">
+  <link rel="stylesheet" href="estilo.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="barra">
+    <nav class="largura">
+      <a href="../">← Projetos</a>
+      <a href="https://github.com/Tico430/haalkent/tree/main/projetos/recorte">Código no GitHub ↗</a>
+    </nav>
+  </header>
+  <main class="largura">
+    <div class="topo">
+      <div><h1>Recorte <span>CSV</span></h1><p>Leia e filtre uma tabela sem enviar o arquivo.</p></div>
+      <div class="linha"><button id="exemplo">Usar exemplo</button><button class="primario" id="abrir">Abrir CSV</button></div>
+      <input id="arquivo" type="file" accept=".csv,.tsv,.txt,text/csv" hidden>
+    </div>
+    <div class="pilha">
+      <div class="entre">
+        <strong id="origem"></strong>
+        <div class="linha">
+          <select id="separador" aria-label="Separador">
+            <option value="">Automático</option><option value=";">Ponto e vírgula</option>
+            <option value=",">Vírgula</option><option value="tab">Tabulação</option>
+          </select>
+          <input type="search" placeholder="Buscar em todas as colunas" aria-label="Buscar nos dados">
+        </div>
+      </div>
+      <p role="alert"></p>
+      <div class="rolagem"><table><thead></thead><tbody></tbody></table></div>
+      <div class="entre">
+        <output></output>
+        <div class="linha"><button id="voltar">← Voltar</button><button id="mais">Próxima →</button></div>
+      </div>
+      <p class="nota">Use a primeira linha como cabeçalho. Selecione uma coluna para ordenar. Aceita UTF-8 até 2 MB.</p>
+    </div>
+  </main>
+  <p id="aviso" role="status"></p>
+</body>
+</html>

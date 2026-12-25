@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oficina de cartaz · Francisco</title>
+  <link rel="stylesheet" href="../base.css">
+  <link rel="stylesheet" href="estilo.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="barra">
+    <nav class="largura">
+      <a href="../">← Projetos</a>
+      <a href="https://github.com/Tico430/haalkent/tree/main/projetos/cartaz">Código no GitHub ↗</a>
+    </nav>
+  </header>
+  <main class="largura">
+    <div class="topo"><h1>Oficina de cartaz</h1><button class="primario" id="baixar">Baixar PNG ↓</button></div>
+    <div class="dupla">
+      <form class="pilha" onsubmit="return false">
+        <label>Título<input id="titulo" maxlength="24" value="Órbita"></label>
+        <label>Subtítulo<input id="sub" maxlength="42" value="Mostra de arte digital"></label>
+        <label>Quando<input id="data" maxlength="30" value="18 OUT  •  19H"></label>
+        <label>Onde<input id="lugar" maxlength="38" value="Galpão 04, Centro"></label>
+        <label>Composição<select id="tema"><option>Órbitas</option><option>Ondas</option><option>Vitral</option></select></label>
+        <fieldset><legend>Paleta</legend><div class="linha" id="cores"></div></fieldset>
+        <label>Rotação<input id="angulo" type="range" min="-90" max="90" value="-22"></label>
+      </form>
+      <figure>
+        <canvas width="1080" height="1350" aria-label="Prévia do cartaz"></canvas>
+        <figcaption>1080 × 1350 px</figcaption>
+      </figure>
+    </div>
+  </main>
+  <p id="aviso" role="status"></p>
+</body>
+</html>

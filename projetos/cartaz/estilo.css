@@ -1,0 +1,14 @@
+:root { --fundo:#f1ede5; --linha:#cdc8bf; --tinta:#211e1c; --cor:#24211f; }
+.largura { max-width:970px; }
+h1 { font-family:Georgia,serif; font-weight:normal; }
+.dupla { grid-template-columns: minmax(300px, 2fr) 3fr; gap:8%; }
+form { gap:.78rem; }
+figure { text-align:center; }
+canvas { display:block; width:100%; max-width:480px; margin:auto; height:auto; box-shadow:0 8px 16px #22140022; }
+figcaption { font: .8rem var(--mono); margin-top:15px; }
+fieldset { border:0; margin:0; padding:0; }
+legend { padding:0; margin-bottom:9px; font-size:.92rem; }
+#cores button { width:49px; height:35px; border:0; border-radius:0; }
+#cores button[aria-pressed=true] { outline:2px solid var(--tinta); outline-offset:3px; }
+input[type=range] { padding:0; }
+@media(max-width:760px){.dupla{grid-template-columns:1fr;gap:24px}figure{grid-row:1}canvas{max-width:290px}}

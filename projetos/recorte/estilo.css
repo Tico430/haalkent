@@ -1,0 +1,10 @@
+:root { --cor:#007457; --tinta:#163c32; --fundo:#f7faf8; --linha:#cadbd4; }
+h1 span { font:500 .65em var(--mono); color:var(--cor); }
+.rolagem { border:1px solid var(--linha); border-radius:10px; background:#fff; }
+th { background:#dcf2e6; padding:0; }
+th button { width:100%; text-align:left; background:none; border:none; color:#154a39; white-space:nowrap; padding:.95rem; }
+td { font:.93rem/1.45 var(--mono); white-space:pre-wrap; min-width:115px; max-width:440px; overflow-wrap:anywhere; }
+tr:nth-child(even){background:#f3f8f5}
+#origem,output { font:.92rem var(--mono); overflow-wrap:anywhere; }
+[role=alert] { color:#a52626; }
+[role=alert]:empty {display:none}

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Farol · Francisco</title>
+  <link rel="stylesheet" href="../base.css">
+  <link rel="stylesheet" href="estilo.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="barra">
+    <nav class="largura">
+      <a href="../">← Projetos</a>
+      <a href="https://github.com/Tico430/haalkent/tree/main/projetos/farol">Código no GitHub ↗</a>
+    </nav>
+  </header>
+  <main class="largura">
+    <div class="topo"><h1>Farol</h1><div class="linha"><button id="voltar">Desfazer</button><button id="reiniciar">Reiniciar</button></div></div>
+    <div class="dupla">
+      <section class="pilha">
+        <h2>Ilumine o cais</h2>
+        <p>Acenda todas as luzes. Cada toque inverte a casa escolhida e as vizinhas na horizontal e na vertical.</p>
+        <div class="linha" id="niveis"><button>3 × 3</button><button>4 × 4</button><button>5 × 5</button></div>
+        <div class="placar entre"><span>Jogadas <b id="passos">0</b></span><span>Recorde <b id="recorde">—</b></span></div>
+        <output aria-live="polite"></output>
+        <div class="linha"><button id="dica">Dica</button><button class="primario" id="novo">Novo mapa</button></div>
+      </section>
+      <div id="cais" role="group" aria-label="Luzes do cais"></div>
+    </div>
+  </main>
+  <p id="aviso" role="status"></p>
+</body>
+</html>

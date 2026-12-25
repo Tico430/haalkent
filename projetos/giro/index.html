@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Giro · Francisco</title>
+  <link rel="stylesheet" href="../base.css">
+  <link rel="stylesheet" href="estilo.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="barra">
+    <nav class="largura">
+      <a href="../">← Projetos</a>
+      <a href="https://github.com/Tico430/haalkent/tree/main/projetos/giro">Código no GitHub ↗</a>
+    </nav>
+  </header>
+  <main class="largura">
+    <div class="topo">
+      <div><h1>Giro</h1><p>Estoque de componentes</p></div>
+      <div class="linha"><button id="exportar">Baixar CSV</button><button class="primario" id="novo">+ Cadastrar peça</button></div>
+    </div>
+    <section id="placar"></section>
+    <div class="entre">
+      <input type="search" id="busca" placeholder="Buscar peça" aria-label="Buscar peça">
+      <label class="linha"><input type="checkbox" id="reposicao"> Apenas estoque baixo</label>
+    </div>
+    <div class="rolagem"><table>
+      <thead><tr><th>Componente</th><th>Unidades</th><th>Mínimo</th><th>Situação</th><th>Movimento</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <h2>Últimos movimentos</h2>
+    <ul id="historico"></ul>
+    <dialog>
+      <form class="pilha">
+        <h2></h2>
+        <label>Componente<input id="nome" required maxlength="60"></label>
+        <label>Estoque mínimo<input id="minimo" type="number" min="0" max="999999" required></label>
+        <label><span>Quantidade</span><input id="quantidade" type="number" min="1" max="999999" required></label>
+        <p role="alert"></p>
+        <div class="linha"><button type="button" id="cancelar">Cancelar</button><button class="primario">Confirmar</button></div>
+      </form>
+    </dialog>
+  </main>
+  <p id="aviso" role="status"></p>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bancada · Francisco</title>
+  <link rel="stylesheet" href="../base.css">
+  <link rel="stylesheet" href="estilo.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="barra">
+    <nav class="largura">
+      <a href="../">← Projetos</a>
+      <a href="https://github.com/Tico430/haalkent/tree/main/projetos/bancada">Código no GitHub ↗</a>
+    </nav>
+  </header>
+  <main class="largura">
+    <div class="topo">
+      <div><h1>Bancada</h1><p>Chamados de suporte</p></div>
+      <button class="primario" id="novo">+ Novo chamado</button>
+    </div>
+    <div class="linha">
+      <input type="search" id="busca" aria-label="Buscar chamados" placeholder="Buscar por título ou setor">
+      <select id="filtro" aria-label="Filtrar prioridade">
+        <option value="">Todas as prioridades</option><option>Alta</option><option>Normal</option><option>Baixa</option>
+      </select>
+    </div>
+    <div id="quadro"></div>
+    <p class="nota">Arraste um cartão ou mude a etapa pelo menu dele. Os dados de exemplo podem ser editados.</p>
+    <dialog>
+      <form class="pilha">
+        <h2>Novo chamado</h2>
+        <label>Problema<input id="titulo" required maxlength="100"></label>
+        <label>Setor<input id="setor" required maxlength="40"></label>
+        <label>Prioridade<select id="nivel"><option>Normal</option><option>Alta</option><option>Baixa</option></select></label>
+        <div class="entre"><button class="perigo" type="button" id="remover">Excluir</button>
+          <div class="linha"><button type="button" id="cancelar">Cancelar</button><button class="primario">Salvar</button></div>
+        </div>
+      </form>
+    </dialog>
+  </main>
+  <p id="aviso" role="status"></p>
+</body>
+</html>

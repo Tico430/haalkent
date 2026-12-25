@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Relembra · Francisco</title>
+  <link rel="stylesheet" href="../base.css">
+  <link rel="stylesheet" href="estilo.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="barra">
+    <nav class="largura">
+      <a href="../">← Projetos</a>
+      <a href="https://github.com/Tico430/haalkent/tree/main/projetos/relembra">Código no GitHub ↗</a>
+    </nav>
+  </header>
+  <main class="largura">
+    <div class="topo"><h1>Relembra</h1><button id="novo">+ Criar cartão</button></div>
+    <div class="entre"><p id="progresso"></p><button id="reiniciar">Recomeçar</button></div>
+    <progress></progress>
+    <section id="carta" aria-live="polite">
+      <small></small>
+      <h2></h2>
+      <p id="resposta"></p>
+    </section>
+    <div class="linha" id="acoes">
+      <button id="virar" class="primario">Ver resposta</button>
+      <button id="rever" hidden>Revisar depois</button>
+      <button id="acertei" class="primario" hidden>Lembrei</button>
+    </div>
+    <details><summary>Editar baralho</summary><ul></ul></details>
+    <dialog><form class="pilha">
+      <h2>Cartão de estudo</h2>
+      <label>Pergunta<textarea id="frente" required maxlength="180"></textarea></label>
+      <label>Resposta<textarea id="verso" required maxlength="400"></textarea></label>
+      <div class="entre"><button type="button" id="cancelar">Cancelar</button><button class="primario">Salvar</button></div>
+    </form></dialog>
+  </main>
+  <p id="aviso" role="status"></p>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atlas municipal · Francisco</title>
+  <link rel="stylesheet" href="../base.css">
+  <link rel="stylesheet" href="estilo.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="barra">
+    <nav class="largura">
+      <a href="../">← Projetos</a>
+      <a href="https://github.com/Tico430/haalkent/tree/main/projetos/atlas">Código no GitHub ↗</a>
+    </nav>
+  </header>
+  <main class="largura">
+    <div class="topo">
+      <div><h1>Atlas municipal</h1><p>Busque municípios por nome ou código do IBGE.</p></div>
+      <a href="https://www.ibge.gov.br/explica/codigos-dos-municipios.php">Fonte dos dados ↗</a>
+    </div>
+    <form class="linha painel">
+      <label>Unidade da federação<select></select></label>
+      <button class="primario">Consultar IBGE</button>
+    </form>
+    <div class="entre filtros">
+      <input type="search" placeholder="Nome ou código" aria-label="Nome ou código">
+      <label class="linha"><input type="checkbox"> Só favoritos</label>
+    </div>
+    <p id="status" role="status"></p>
+    <ul></ul>
+    <div class="entre">
+      <button id="voltar">← Anterior</button>
+      <output></output>
+      <button id="mais">Próxima →</button>
+    </div>
+  </main>
+  <p id="aviso" role="status"></p>
+</body>
+</html>

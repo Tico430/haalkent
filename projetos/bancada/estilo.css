@@ -1,0 +1,18 @@
+:root { --fundo:#f8f8fd; --cor:#6035db; --linha:#dcdcea; --tinta:#222239; }
+#quadro { display:grid; gap:18px; grid-template-columns: repeat(3,minmax(0,1fr)); margin: 28px 0 14px; }
+section { padding: 14px; border-radius: 15px; background:#ebebf4; min-height:230px; border:2px solid transparent; }
+section:nth-child(2) { background:#eee8fd; }
+section:last-child { background:#ddf1e9; }
+section.alvo { border-color:var(--cor); }
+section h2 { margin:5px 6px 20px; font-size:1rem; letter-spacing:-.01em; }
+section h2 span { background:#ffffffbd; padding:4px 9px; border-radius:9px; }
+article { border-radius:10px; background:white; padding:16px; margin-top:10px; box-shadow:0 2px 3px #24204e0e; cursor:grab; }
+article small { font: .82rem var(--mono); }
+article button { border:0; text-align:left; font-size:1.08rem; line-height:1.25; padding:0; margin:14px 0 20px; overflow-wrap:anywhere; }
+article button:hover { text-decoration:underline; }
+article select { border:0; background:#f5f5fa; font-size:.8rem; padding:.4rem; }
+article p { font-size:.87rem; overflow-wrap:anywhere; }
+.nivel { font-size:.75rem; font-weight:650; background:#e2edff; color:#344b96; padding:3px 9px; border-radius:6px; }
+.Alta { color:#ab2442; background:#ffeaec; }
+.Baixa { color:#455469; background:#e9edf2; }
+@media(max-width:890px){#quadro{grid-template-columns:1fr} section{min-height:110px}}

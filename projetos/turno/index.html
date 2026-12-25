@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Turno · Francisco</title>
+  <link rel="stylesheet" href="../base.css">
+  <link rel="stylesheet" href="estilo.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="barra">
+    <nav class="largura">
+      <a href="../">← Projetos</a>
+      <a href="https://github.com/Tico430/haalkent/tree/main/projetos/turno">Código no GitHub ↗</a>
+    </nav>
+  </header>
+  <main class="largura">
+    <div class="topo">
+      <div><h1>Turno</h1><p>Reservas de salas e laboratórios</p></div>
+      <div class="linha"><button id="anterior" aria-label="Dia anterior">←</button>
+        <input type="date" id="data" aria-label="Dia" min="2000-01-01" max="2100-12-31" required>
+        <button id="proximo" aria-label="Próximo dia">→</button><button id="hoje">Hoje</button></div>
+    </div>
+    <div class="dupla">
+      <form class="painel pilha">
+        <h2>Nova reserva</h2>
+        <label>Sala<select id="sala"><option>Lab A</option><option>Lab B</option><option>Auditório</option></select></label>
+        <label>Atividade<input id="atividade" required placeholder="Ex. Grupo de estudos" maxlength="65"></label>
+        <div class="horas">
+          <label>Início<input type="time" id="inicio" min="08:00" max="19:59" value="10:00" required></label>
+          <label>Fim<input type="time" id="fim" min="08:01" max="20:00" value="11:00" required></label>
+        </div>
+        <p role="alert"></p>
+        <button class="primario">Reservar</button>
+      </form>
+      <section class="pilha">
+        <h2 id="dia"></h2>
+        <div id="grade"></div>
+        <ul></ul>
+        <p class="nota">Reservas locais das 8h às 20h. O primeiro acesso inclui exemplos para hoje.</p>
+      </section>
+    </div>
+  </main>
+  <p id="aviso" role="status"></p>
+</body>
+</html>

@@ -1,0 +1,12 @@
+:root { --cor:#222; --tinta:#222; --fundo:#fbfaf8; }
+.dupla { grid-template-columns:minmax(295px, 1fr) 1.8fr; gap:6%; }
+#amostra { border-radius:24px; padding:8%; display:grid; gap:20px; border:1px solid #16162216; }
+#amostra span { font:clamp(8rem,17vw,15rem)/1 Georgia,serif; letter-spacing:-.09em; margin-left:-.03em; margin-bottom:25px; }
+#amostra h2 { font-size:clamp(1.7rem,3vw,2.5rem); }
+#amostra p { color:inherit; max-width:42ch; }
+input { width:118px; font:1rem var(--mono); text-transform:uppercase; }
+input[type=color] { width:50px; height:44px; padding:2px; }
+.placar { margin-top:10px; border-top:2px solid; }
+.placar .entre { padding:14px 0; border-bottom:1px solid var(--linha); font-size:.93rem; }
+output { display:block; font-size:clamp(2.7rem,5vw,4rem); font-weight:720; letter-spacing:-.06em; }
+@media(max-width:760px){.dupla{grid-template-columns:1fr;gap:24px} #amostra{grid-row:1;padding:22px;gap:8px} #amostra span{font-size:5rem;margin-bottom:10px}}

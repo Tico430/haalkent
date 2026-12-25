@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contraste · Francisco</title>
+  <link rel="stylesheet" href="../base.css">
+  <link rel="stylesheet" href="estilo.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="barra">
+    <nav class="largura">
+      <a href="../">← Projetos</a>
+      <a href="https://github.com/Tico430/haalkent/tree/main/projetos/contraste">Código no GitHub ↗</a>
+    </nav>
+  </header>
+  <main class="largura">
+    <div class="topo"><h1>Contraste</h1><button id="copiar" class="primario">Copiar CSS</button></div>
+    <div class="dupla">
+      <div class="pilha">
+        <div class="entre"><label for="texto">Texto</label><div class="linha"><input type="color" id="texto" value="#352051"><input id="hex1" maxlength="7" aria-label="Hexadecimal do texto"></div></div>
+        <div class="entre"><label for="fundo">Fundo</label><div class="linha"><input type="color" id="fundo" value="#edaaff"><input id="hex2" maxlength="7" aria-label="Hexadecimal do fundo"></div></div>
+        <div class="linha"><button id="trocar">Inverter</button><button id="corrigir">Ajustar para AA</button></div>
+        <div class="placar">
+          <output aria-live="polite"></output>
+          <div class="entre">AA · Texto normal <strong id="normal"></strong></div>
+          <div class="entre">AA · Texto grande <strong id="grande"></strong></div>
+          <div class="entre">AAA · Texto normal <strong id="aaa"></strong></div>
+        </div>
+        <a class="nota" href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">Como a WCAG avalia contraste ↗</a>
+      </div>
+      <section id="amostra">
+        <span>Ag</span>
+        <h2>Teste de leitura</h2>
+        <p>Um texto precisa funcionar em títulos, legendas e parágrafos. Compare o tamanho das letras com as cores escolhidas.</p>
+      </section>
+    </div>
+  </main>
+  <p id="aviso" role="status"></p>
+</body>
+</html>

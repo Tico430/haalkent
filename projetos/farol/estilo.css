@@ -1,0 +1,15 @@
+:root { --fundo:#082639; --papel:#10364a; --linha:#285164; --tinta:#f6f5df; --fraca:#bcd4df; --cor:#ffcc64; --sobre:#0b2939; }
+.largura { max-width:970px; }
+h1 { font:italic bold 4rem/1 Georgia,serif; letter-spacing:-.07em; color:var(--cor); }
+.dupla { grid-template-columns:1fr 1.25fr; gap:8%; align-items:center; }
+.pilha { gap:24px; }
+h2 { font-size:2.05rem; }
+.placar { border-block:1px solid var(--linha); padding-block:18px; font:1rem var(--mono); }
+b,output { color:var(--cor); }
+#cais { width:100%; padding:5%; background:#061e2b; border:1px solid var(--linha); border-radius:6%; display:grid; gap:9px; }
+#cais button { display:grid; place-items:center; min-height:0; padding:0; position:relative; aspect-ratio:1; border-radius:18%; }
+#cais button::before { content:''; width:36%; height:36%; border-radius:50%; box-shadow:inset 0 0 0 3px #417186; }
+#cais [aria-pressed=true] { background:#175065; box-shadow:inset 0 0 28px #ffc44533; border-color:#43797a; }
+#cais [aria-pressed=true]::before { background:#ffedaf; box-shadow:0 0 0 5px #ffd760, 0 0 32px 6px #ffb700aa; }
+#cais .dica { outline:3px dashed white; outline-offset:1px; }
+@media(max-width:760px){.dupla{grid-template-columns:1fr; gap:22px}#cais{grid-row:1;max-width:365px;margin:auto}.pilha{gap:14px}h1{font-size:2.5rem}}

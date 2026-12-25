@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pingo · Francisco</title>
+  <link rel="stylesheet" href="../base.css">
+  <link rel="stylesheet" href="estilo.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="barra">
+    <nav class="largura">
+      <a href="../">← Projetos</a>
+      <a href="https://github.com/Tico430/haalkent/tree/main/projetos/pingo">Código no GitHub ↗</a>
+    </nav>
+  </header>
+  <main class="largura">
+    <div class="topo">
+      <h1>Pingo<span>.</span></h1>
+      <div class="linha">
+        <button id="desfazer" disabled>Desfazer</button>
+        <button id="refazer" disabled>Refazer</button>
+        <button class="primario" id="png">Baixar PNG ↓</button>
+      </div>
+    </div>
+    <div class="mesa">
+      <div class="pilha painel">
+        <h2>Ferramentas</h2>
+        <div id="ferramentas" class="linha">
+          <button aria-pressed="true">Lápis</button>
+          <button aria-pressed="false">Balde</button>
+          <button aria-pressed="false">Apagar</button>
+        </div>
+        <h2>Paleta</h2>
+        <div id="paleta"></div>
+        <label class="linha"><input type="color" id="cor" value="#ffad3b"> Outra cor</label>
+        <label class="linha"><input type="checkbox" id="linhas" checked> Mostrar grade</label>
+        <div class="linha">
+          <button id="limpar">Limpar</button>
+          <button id="modelo">Exemplo</button>
+        </div>
+      </div>
+      <div class="quadro">
+        <canvas tabindex="0" width="512" height="512" aria-label="Editor de 16 por 16 pixels. Mova com as setas e pinte com espaço."></canvas>
+        <div class="entre"><small>16 × 16 px</small><small>Setas + espaço ou toque</small></div>
+      </div>
+    </div>
+  </main>
+  <p id="aviso" role="status"></p>
+</body>
+</html>
