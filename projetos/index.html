@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Francisco · Projetos de desenvolvimento de sistemas</title>
+  <meta name="description" content="Projetos em JavaScript, Python e SQL. Teste as demos, veja o código e saiba como rodar cada projeto.">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="vitrine.css">
+  <script type="module" src="vitrine.js"></script>
+</head>
+<body>
+  <header class="largura entre">
+    <div class="marca"><i aria-hidden="true"></i>Francisco</div>
+    <a href="https://github.com/Tico430">GitHub ↗</a>
+  </header>
+  <main class="largura">
+    <div class="abertura">
+      <div>
+        <h1>Meus projetos<span>.</span></h1>
+        <p>Estudo desenvolvimento de sistemas. Aqui reuni meus projetos de web, automação e banco de dados.</p>
+      </div>
+      <canvas width="176" height="106" aria-hidden="true"></canvas>
+    </div>
+    <div class="entre ferramentas">
+      <div class="linha" id="filtros" role="group" aria-label="Categorias">
+        <button aria-pressed="true">Todos <span>16</span></button>
+        <button aria-pressed="false">Sistemas</button>
+        <button aria-pressed="false">Interativos</button>
+        <button aria-pressed="false">Ferramentas</button>
+        <button aria-pressed="false">Python</button>
+      </div>
+      <label class="busca"><input type="search" aria-label="Buscar projetos" placeholder="Buscar projeto ou tecnologia"></label>
+    </div>
+    <section id="lista" aria-label="Projetos">
+      <article data-grupo="Interativos">
+        <div class="capa" style="--tom:#b4aeff"><img src="capas/pingo.webp" alt="" width="820" height="577" ></div>
+        <div class="info">
+          <h2><a href="./pingo/">Pingo<span aria-hidden="true">↗</span></a></h2>
+          <p>Desenhe em uma grade de pixels, preencha áreas e exporte a arte em PNG transparente.</p>
+          <div class="entre"><small>Canvas · JavaScript</small><a href="https://github.com/Tico430/haalkent/tree/main/projetos/pingo" aria-label="Código de Pingo">Código ↗</a></div>
+        </div>
+      </article>
+      <article data-grupo="Sistemas">
+        <div class="capa" style="--tom:#b3d9ff"><img src="capas/bancada.webp" alt="" width="820" height="577" ></div>
+        <div class="info">
+          <h2><a href="./bancada/">Bancada<span aria-hidden="true">↗</span></a></h2>
+          <p>Organize chamados de suporte por setor, prioridade e etapa de atendimento.</p>
+          <div class="entre"><small>JavaScript · LocalStorage</small><a href="https://github.com/Tico430/haalkent/tree/main/projetos/bancada" aria-label="Código de Bancada">Código ↗</a></div>
+        </div>
+      </article>
+      <article data-grupo="Ferramentas">
+        <div class="capa" style="--tom:#ffba89"><img src="capas/cartaz.webp" alt="" width="820" height="577" ></div>
+        <div class="info">
+          <h2><a href="./cartaz/">Oficina de cartaz<span aria-hidden="true">↗</span></a></h2>
+          <p>Monte um cartaz com formas geométricas, tipografia e cores à sua escolha.</p>
+          <div class="entre"><small>Canvas · JavaScript</small><a href="https://github.com/Tico430/haalkent/tree/main/projetos/cartaz" aria-label="Código de Oficina de cartaz">Código ↗</a></div>
+        </div>
+      </article>
+      <article data-grupo="Interativos">
+        <div class="capa" style="--tom:#8cd7c1"><img src="capas/trilha.webp" alt="" width="820" height="577" loading="lazy"></div>
+        <div class="info">
+          <h2><a href="./trilha/">Trilha<span aria-hidden="true">↗</span></a></h2>
+          <p>Mude as paredes de um mapa e acompanhe a busca pelo caminho mais curto.</p>
+          <div class="entre"><small>Algoritmos · JavaScript</small><a href="https://github.com/Tico430/haalkent/tree/main/projetos/trilha" aria-label="Código de Trilha">Código ↗</a></div>
+        </div>
+      </article>
+      <article data-grupo="Python">
+        <div class="capa" style="--tom:#e9c484"><div class="terminal" aria-hidden="true"><div class="pontos"><i></i><i></i><i></i></div><code><b>$</b> python api.py</code><pre>GET   /livros           200
+POST  /livros           201
+POST  /livros/1/emprestar 201</pre></div></div>
+        <div class="info">
+          <h2><a href="https://github.com/Tico430/haalkent/tree/main/projetos/acervo" data-cmd="python projetos/acervo/api.py" data-nota="Abra http://127.0.0.1:8080/ enquanto o servidor estiver rodando. O painel grava em um banco SQLite local. Para encerrar, use Ctrl+C.">Acervo<span aria-hidden="true">＋</span></a></h2>
+          <p>Cadastre exemplares, empreste livros e consulte devoluções em uma API local.</p>
+          <div class="entre"><small>Python · SQLite · HTTP</small><a href="https://github.com/Tico430/haalkent/tree/main/projetos/acervo" aria-label="Código de Acervo">Código ↗</a></div>
+        </div>
+      </article>
+      <article data-grupo="Sistemas">
+        <div class="capa" style="--tom:#9abcef"><img src="capas/giro.webp" alt="" width="820" height="577" loading="lazy"></div>
+        <div class="info">
+          <h2><a href="./giro/">Giro<span aria-hidden="true">↗</span></a></h2>
+          <p>Registre entradas e saídas de peças, confira o estoque baixo e baixe o CSV.</p>
+          <div class="entre"><small>JavaScript · CSV</small><a href="https://github.com/Tico430/haalkent/tree/main/projetos/giro" aria-label="Código de Giro">Código ↗</a></div>
+        </div>
+      </article>
+      <article data-grupo="Ferramentas">
+        <div class="capa" style="--tom:#bce5aa"><img src="capas/recorte.webp" alt="" width="820" height="577" loading="lazy"></div>
+        <div class="info">
+          <h2><a href="./recorte/">Recorte CSV<span aria-hidden="true">↗</span></a></h2>
+          <p>Abra uma tabela local, pesquise em todas as colunas e ordene os resultados.</p>
+          <div class="entre"><small>File API · JavaScript</small><a href="https://github.com/Tico430/haalkent/tree/main/projetos/recorte" aria-label="Código de Recorte CSV">Código ↗</a></div>
+        </div>
+      </article>
+      <article data-grupo="Interativos">
+        <div class="capa" style="--tom:#7cb8ca"><img src="capas/farol.webp" alt="" width="820" height="577" loading="lazy"></div>
+        <div class="info">
+          <h2><a href="./farol/">Farol<span aria-hidden="true">↗</span></a></h2>
+          <p>Acenda todas as luzes do cais em um quebra-cabeça com três tamanhos de mapa.</p>
+          <div class="entre"><small>JavaScript · Matrizes</small><a href="https://github.com/Tico430/haalkent/tree/main/projetos/farol" aria-label="Código de Farol">Código ↗</a></div>
+        </div>
+      </article>
+      <article data-grupo="Python">
+        <div class="capa" style="--tom:#bcb7f8"><div class="terminal" aria-hidden="true"><div class="pontos"><i></i><i></i><i></i></div><code><b>$</b> python repor.py exemplo.csv</code><pre>5 × Adaptador USB-C
+2 × SSD 480 GB
+1 × Monitor 24&quot;; IPS</pre></div></div>
+        <div class="info">
+          <h2><a href="https://github.com/Tico430/haalkent/tree/main/projetos/repor" data-cmd="python projetos/repor/repor.py projetos/repor/exemplo.csv --saida compras.html" data-nota="Abra compras.html no navegador. O exemplo usa o mesmo formato do Giro. Para repetir, escolha outro nome de saída.">Repor<span aria-hidden="true">＋</span></a></h2>
+          <p>Transforme o CSV do estoque em um relatório de reposição pronto para imprimir.</p>
+          <div class="entre"><small>Python · CSV · HTML</small><a href="https://github.com/Tico430/haalkent/tree/main/projetos/repor" aria-label="Código de Repor">Código ↗</a></div>
+        </div>
+      </article>
+      <article data-grupo="Ferramentas">
+        <div class="capa" style="--tom:#eab5ed"><img src="capas/contraste.webp" alt="" width="820" height="577" loading="lazy"></div>
+        <div class="info">
+          <h2><a href="./contraste/">Contraste<span aria-hidden="true">↗</span></a></h2>
+          <p>Teste a legibilidade de duas cores, ajuste o texto e copie o CSS resultante.</p>
+          <div class="entre"><small>JavaScript · WCAG</small><a href="https://github.com/Tico430/haalkent/tree/main/projetos/contraste" aria-label="Código de Contraste">Código ↗</a></div>
+        </div>
+      </article>
+      <article data-grupo="Sistemas">
+        <div class="capa" style="--tom:#d1c5ff"><img src="capas/turno.webp" alt="" width="820" height="577" loading="lazy"></div>
+        <div class="info">
+          <h2><a href="./turno/">Turno<span aria-hidden="true">↗</span></a></h2>
+          <p>Reserve salas e veja onde dois horários entram em conflito no mesmo dia.</p>
+          <div class="entre"><small>JavaScript · Datas</small><a href="https://github.com/Tico430/haalkent/tree/main/projetos/turno" aria-label="Código de Turno">Código ↗</a></div>
+        </div>
+      </article>
+      <article data-grupo="Python">
+        <div class="capa" style="--tom:#f6b6a6"><div class="terminal" aria-hidden="true"><div class="pontos"><i></i><i></i><i></i></div><code><b>$</b> python iguais.py exemplos</code><pre>2 cópias de 1536 bytes
+  capa.png
+  imagens/capa-2.png</pre></div></div>
+        <div class="info">
+          <h2><a href="https://github.com/Tico430/haalkent/tree/main/projetos/iguais" data-cmd="python projetos/iguais/iguais.py projetos" data-nota="Troque o último argumento pelo caminho da pasta desejada. O programa apenas lê os arquivos e informa quais têm conteúdo repetido.">Iguais<span aria-hidden="true">＋</span></a></h2>
+          <p>Encontre cópias de arquivos pelo conteúdo, mesmo quando os nomes mudam.</p>
+          <div class="entre"><small>Python · Arquivos</small><a href="https://github.com/Tico430/haalkent/tree/main/projetos/iguais" aria-label="Código de Iguais">Código ↗</a></div>
+        </div>
+      </article>
+      <article data-grupo="Ferramentas">
+        <div class="capa" style="--tom:#f1d17d"><img src="capas/atlas.webp" alt="" width="820" height="577" loading="lazy"></div>
+        <div class="info">
+          <h2><a href="./atlas/">Atlas municipal<span aria-hidden="true">↗</span></a></h2>
+          <p>Consulte municípios por UF, filtre pelo nome e guarde os códigos favoritos.</p>
+          <div class="entre"><small>Fetch API · IBGE</small><a href="https://github.com/Tico430/haalkent/tree/main/projetos/atlas" aria-label="Código de Atlas municipal">Código ↗</a></div>
+        </div>
+      </article>
+      <article data-grupo="Sistemas">
+        <div class="capa" style="--tom:#abdbb0"><img src="capas/divisa.webp" alt="" width="820" height="577" loading="lazy"></div>
+        <div class="info">
+          <h2><a href="./divisa/">Divisa<span aria-hidden="true">↗</span></a></h2>
+          <p>Some as despesas de um grupo e calcule os acertos sem perder centavos.</p>
+          <div class="entre"><small>JavaScript · Aritmética</small><a href="https://github.com/Tico430/haalkent/tree/main/projetos/divisa" aria-label="Código de Divisa">Código ↗</a></div>
+        </div>
+      </article>
+      <article data-grupo="Python">
+        <div class="capa" style="--tom:#93c8ed"><div class="terminal" aria-hidden="true"><div class="pontos"><i></i><i></i><i></i></div><code><b>$</b> python confere.py site</code><pre>index.html:8 · foto.png
+arquivo ausente
+3 páginas · 1 problema</pre></div></div>
+        <div class="info">
+          <h2><a href="https://github.com/Tico430/haalkent/tree/main/projetos/confere" data-cmd="python projetos/confere/confere.py projetos" data-nota="A ferramenta analisa os arquivos locais da coleção. Experimente em outra pasta com um link para um arquivo ausente.">Confere<span aria-hidden="true">＋</span></a></h2>
+          <p>Revise links, imagens e âncoras de um site estático antes de publicar.</p>
+          <div class="entre"><small>Python · HTMLParser</small><a href="https://github.com/Tico430/haalkent/tree/main/projetos/confere" aria-label="Código de Confere">Código ↗</a></div>
+        </div>
+      </article>
+      <article data-grupo="Interativos">
+        <div class="capa" style="--tom:#ecbc99"><img src="capas/relembra.webp" alt="" width="820" height="577" loading="lazy"></div>
+        <div class="info">
+          <h2><a href="./relembra/">Relembra<span aria-hidden="true">↗</span></a></h2>
+          <p>Crie cartões de estudo e reveja as perguntas que precisarem de outra rodada.</p>
+          <div class="entre"><small>JavaScript · Filas</small><a href="https://github.com/Tico430/haalkent/tree/main/projetos/relembra" aria-label="Código de Relembra">Código ↗</a></div>
+        </div>
+      </article>
+    </section>
+    <p id="vazio" hidden>Nenhum projeto encontrado. Tente outro nome ou filtro.</p>
+    <noscript>Os links funcionam sem JavaScript. Ative-o para usar a busca, os filtros e as demos.</noscript>
+  </main>
+  <footer class="largura entre">
+    <a href="https://github.com/Tico430/haalkent">Repositório completo ↗</a>
+    <a href="#filtros">Voltar aos filtros ↑</a>
+  </footer>
+  <dialog>
+    <div class="pilha">
+      <div class="entre"><h2></h2><button id="fechar" aria-label="Fechar">✕</button></div>
+      <p>Com Python 3.10 ou superior, execute este comando na raiz do repositório.</p>
+      <code></code>
+      <p id="passo"></p>
+      <div class="entre"><button class="primario" id="copiar">Copiar comando</button><a id="repo">Instruções no GitHub ↗</a></div>
+    </div>
+  </dialog>
+</body>
+</html>
