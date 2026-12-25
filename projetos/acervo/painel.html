@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acervo · Empréstimos</title>
+<style>
+  * {box-sizing:border-box}
+  body {font:16px/1.5 system-ui;max-width:840px;margin:5vh auto;padding:0 5%;color:#372d29;background:#faf6ec}
+  h1 {font:italic bold 3.5rem Georgia,serif;margin-bottom:0}
+  article,form,.linha {display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  article {border-top:1px solid #cdc5b5;padding:18px 0;justify-content:space-between;overflow-wrap:anywhere}
+  input,button {padding:12px;font:inherit;border:1px solid #c5b9a8;border-radius:6px;min-width:0}
+  input {flex:1 1 170px}
+  button {background:#69392a;color:white;cursor:pointer}
+  p {margin:6px 0 20px}
+  #erro {color:#ab142e}
+  dialog {border:0;max-width:min(480px,90%);border-radius:12px}
+</style>
+<h1>Acervo</h1>
+<p>Circulação de exemplares</p>
+<form>
+  <input aria-label="Título" placeholder="Título" maxlength="100" required>
+  <input aria-label="Autor" placeholder="Autor" maxlength="100" required>
+  <button>Cadastrar livro</button>
+</form>
+<p id="erro" role="alert"></p>
+<main></main>
+<dialog><h2>Histórico</h2><div></div><button>Fechar</button></dialog>
+<script>
+  const $ = id => document.querySelector(id);
+  function elemento(tag, texto) {
+    const no = document.createElement(tag);
+    no.textContent = texto;
+    return no;
+  }
+  async function requisicao(rota, dados) {
+    $('#erro').textContent = '';
+    try {
+      const opcoes = dados ? {
+        method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(dados)
+      } : {};
+      const resposta = await fetch('/livros'+rota,opcoes);
+      const valor = await resposta.json();
+      if (!resposta.ok) throw new Error(valor.erro);
+      return valor;
+    } catch(e) {
+      $('#erro').textContent = e.message;
+    }
+  }
+  async function atualizar() {
+    const lista = await requisicao('');
+    if (!lista) return;
+    $('main').textContent = lista.length ? '' : 'Cadastre o primeiro exemplar.';
+    for (const livro of lista) {
+      const linha = elemento('article','');
+      const detalhe = elemento('div','');
+      detalhe.append(elemento('strong',livro.titulo+' · '+livro.autor),
+        elemento('div',livro.leitor ? 'Com '+livro.leitor : 'Disponível'));
+      const acao = elemento('button',livro.leitor ? 'Devolver' : 'Emprestar');
+      const rota = '/'+livro.id+'/';
+      acao.onclick = async () => {
+        const dados = {};
+        if (!livro.leitor) {
+          const nome = prompt('Nome ou apelido do leitor');
+          if (!nome) return;
+          dados.leitor = nome;
+        }
+        if (await requisicao(rota+(livro.leitor?'devolver':'emprestar'),dados)) atualizar();
+      };
+      const historico = elemento('button','Histórico');
+      historico.onclick = async () => {
+        const itens = await requisicao(rota+'historico');
+        if (!itens) return;
+        $('dialog div').textContent = itens.length ? 'Datas em UTC' : 'Sem empréstimos.';
+        for (const item of itens) {
+          $('dialog div').append(elemento('p',item.leitor+' · '+item.inicio+' → '+(item.devolucao || 'em aberto')));
+        }
+        $('dialog').showModal();
+      };
+      const botoes = elemento('div','');
+      botoes.className = 'linha';
+      botoes.append(acao,historico);
+      linha.append(detalhe,botoes);
+      $('main').append(linha);
+    }
+  }
+  $('dialog button').onclick = () => $('dialog').close();
+  $('form').onsubmit = async e => {
+    e.preventDefault();
+    const [titulo,autor] = document.querySelectorAll('input');
+    if (await requisicao('',{titulo:titulo.value,autor:autor.value})) {
+      $('form').reset();
+      atualizar();
+    }
+  };
+  atualizar();
+</script>
+</html>
