@@ -478,7 +478,7 @@
     <p id="authSubtitulo">Digite seus dados para acessar suas tarefas</p>
 
     <div class="auth-form">
-      <input type="email" id="authEmail" placeholder="Seu e-mail..." />
+      <input type="email" id="authEmail" placeholder="Seu e-mail..." autocomplete="email" />
       <input type="password" id="authSenha" placeholder="Sua senha (mínimo 6 caracteres)..." />
       <button id="btnAuth" onclick="executarAuth()">Entrar</button>
     </div>
@@ -573,7 +573,7 @@
           type="text"
           placeholder="Digite uma tarefa..."
           onkeypress="teclaEnter(event)">
-        <button onclick="adicionarTarefa()">➕ Adicionar tarefa</button>
+        <button id="btnAdicionar" onclick="adicionarTarefa()">➕ Adicionar tarefa</button>
       </div>
 
       <p class="erro" id="msgErro">⚠️ Digite uma tarefa antes de adicionar!</p>
@@ -635,6 +635,8 @@
   let _todasTarefas = [];
   let _filtroAtivo = 'todas';
   let _modoAuth = 'login'; // 'login' ou 'cadastro'
+  let _canalTarefas = null;
+  let _carregamento = 0;
 
   // ===== CONTROLE DE AUTENTICAÇÃO (LOGIN / CADASTRO) =====
   function alternarModoAuth() {
@@ -663,7 +665,7 @@
 
   async function executarAuth() {
     const email = document.getElementById("authEmail").value.trim();
-    const password = document.getElementById("authSenha").value.trim();
+    const password = document.getElementById("authSenha").value;
     const msg = document.getElementById("authMsg");
 
     if (!email || !password) {
@@ -691,17 +693,32 @@
         msg.textContent = "Erro ao cadastrar: " + error.message;
       } else {
         msg.className = "auth-msg sucesso";
-        msg.textContent = "Conta criada com sucesso! Entrando...";
+        msg.textContent = data.session ? "Conta criada com sucesso!" : "Conta criada! Confirme seu e-mail para entrar.";
       }
     }
   }
 
   async function fazerLogout() {
-    await _supabase.auth.signOut();
+    const { error } = await _supabase.auth.signOut();
+    if (error) alert("Não foi possível sair da conta.");
   }
 
   function atualizarEstadoAutenticacao(user) {
+    const mudouUsuario = _usuarioAtual?.id !== user?.id;
     _usuarioAtual = user;
+
+    if (mudouUsuario) {
+      _carregamento++;
+      _todasTarefas = [];
+      renderListaUL([]);
+      renderizarTabela(_filtroAtivo);
+      document.getElementById("novaTarefa").value = "";
+
+      if (_canalTarefas) {
+        _supabase.removeChannel(_canalTarefas);
+        _canalTarefas = null;
+      }
+    }
     const telaAuth = document.getElementById("telaAuth");
     const dashboard = document.getElementById("dashboard");
     const userEmailExibicao = document.getElementById("userEmailExibicao");
@@ -710,12 +727,28 @@
       telaAuth.style.display = "none";
       dashboard.style.display = "flex";
       userEmailExibicao.textContent = user.email;
-      carregarTarefas();
+      if (mudouUsuario) {
+        carregarTarefas();
+        _canalTarefas = _supabase
+          .channel('tarefas-' + user.id)
+          .on('postgres_changes', {
+            event: '*',
+            schema: 'public',
+            table: 'tarefas',
+            filter: 'user_id=eq.' + user.id
+          }, function() {
+            if (_usuarioAtual?.id === user.id) carregarTarefas();
+          })
+          .subscribe();
+      }
     } else {
       telaAuth.style.display = "flex";
       dashboard.style.display = "none";
       _todasTarefas = [];
       renderListaUL([]);
+      renderizarTabela(_filtroAtivo);
+      userEmailExibicao.textContent = "";
+      document.getElementById("authSenha").value = "";
     }
   }
 
@@ -726,16 +759,22 @@
   // ===== CARREGAR TAREFAS DO BANCO =====
   async function carregarTarefas() {
     if (!_usuarioAtual) return;
+    const userId = _usuarioAtual.id;
+    const carregamento = ++_carregamento;
     const listaVazia = document.getElementById("listaVazia");
-    
+
     const { data: tarefas, error } = await _supabase
       .from('tarefas')
-      .select('*')
+      .select('id, texto, concluida')
+      .eq('user_id', userId)
       .order('id', { ascending: false });
+
+    if (_usuarioAtual?.id !== userId || carregamento !== _carregamento) return;
 
     if (error) {
       console.error("Erro ao carregar tarefas:", error);
-      if (listaVazia) listaVazia.textContent = "❌ Erro ao carregar tarefas.";
+      listaVazia.textContent = "Não foi possível carregar as tarefas.";
+      listaVazia.style.display = "block";
       return;
     }
 
@@ -769,7 +808,7 @@
 
       var span = document.createElement("span");
       span.className = "texto-tarefa";
-      span.innerHTML = (t.concluida ? "✓ " : "○ ") + t.texto;
+      span.textContent = (t.concluida ? "✓ " : "○ ") + t.texto;
       span.title = "Clique para alternar status";
       span.onclick = function() { alternarConcluida(t.id, t.concluida); };
 
@@ -839,6 +878,8 @@
   }
 
   async function salvarEdicao(id) {
+    if (!_usuarioAtual) return;
+    const userId = _usuarioAtual.id;
     var input = document.getElementById("input-edit-" + id);
     if (!input) return;
     var novoTexto = input.value.trim();
@@ -850,8 +891,10 @@
     var resultado = await _supabase
       .from('tarefas')
       .update({ texto: novoTexto })
-      .eq('id', id);
+      .eq('id', id)
+      .eq('user_id', userId);
 
+    if (_usuarioAtual?.id !== userId) return;
     if (resultado.error) {
       alert("Erro ao salvar edição: " + resultado.error.message);
       return;
@@ -950,6 +993,8 @@
 
   // ===== ADICIONAR TAREFA =====
   async function adicionarTarefa() {
+    if (!_usuarioAtual) return;
+    const userId = _usuarioAtual.id;
     var input = document.getElementById("novaTarefa");
     var tarefa = input.value.trim();
 
@@ -961,33 +1006,42 @@
     }
     msgErro.style.display = "none";
 
-    input.value = "";
-    input.focus();
+    const btn = document.getElementById("btnAdicionar");
+    if (btn.disabled) return;
+    btn.disabled = true;
 
     var resultado = await _supabase
       .from('tarefas')
-      .insert([{ 
-        texto: tarefa, 
+      .insert([{
+        texto: tarefa,
         concluida: false,
-        user_id: _usuarioAtual.id 
+        user_id: userId
       }]);
 
+    btn.disabled = false;
+    if (_usuarioAtual?.id !== userId) return;
     if (resultado.error) {
       alert("Erro ao salvar no banco: " + resultado.error.message);
       return;
     }
 
+    if (input.value.trim() === tarefa) input.value = "";
+    input.focus();
     await carregarTarefas();
   }
 
   async function alternarConcluida(id, statusAtual) {
+    if (!_usuarioAtual) return;
+    const userId = _usuarioAtual.id;
     var resultado = await _supabase
       .from('tarefas')
       .update({ concluida: !statusAtual })
-      .eq('id', id);
+      .eq('id', id)
+      .eq('user_id', userId);
 
+    if (_usuarioAtual?.id !== userId) return;
     if (resultado.error) {
-      console.error("Erro ao atualizar tarefa:", resultado.error);
+      alert("Não foi possível atualizar a tarefa.");
       return;
     }
 
@@ -995,13 +1049,17 @@
   }
 
   async function deletarTarefa(id) {
+    if (!_usuarioAtual) return;
+    const userId = _usuarioAtual.id;
     var resultado = await _supabase
       .from('tarefas')
       .delete()
-      .eq('id', id);
+      .eq('id', id)
+      .eq('user_id', userId);
 
+    if (_usuarioAtual?.id !== userId) return;
     if (resultado.error) {
-      console.error("Erro ao deletar tarefa:", resultado.error);
+      alert("Não foi possível remover a tarefa.");
       return;
     }
 
@@ -1053,16 +1111,10 @@
 
     // Monitora se o usuário está logado ou deslogado
     _supabase.auth.onAuthStateChange(function(event, session) {
-      atualizarEstadoAutenticacao(session ? session.user : null);
+      setTimeout(function() {
+        atualizarEstadoAutenticacao(session ? session.user : null);
+      }, 0);
     });
-
-    // CANAL EM TEMPO REAL
-    _supabase
-      .channel('tarefas-realtime')
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'tarefas' }, function() {
-        carregarTarefas();
-      })
-      .subscribe();
   };
 </script>
 
