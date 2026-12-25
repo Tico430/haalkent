@@ -1,19 +1,21 @@
 # Minha Agenda Digital
 
-Agenda de tarefas feita com HTML, CSS e JavaScript. O Supabase cuida do login, cadastro e armazenamento das tarefas.
+Agenda de tarefas feita com HTML, CSS, JavaScript e SQLite.
 
 ## Banco de dados
 
-O arquivo [supabase/migrations/20261225171500_tarefas.sql](supabase/migrations/20261225171500_tarefas.sql) cria a tabela `tarefas` e configura as permissões de acesso. Ele não apaga tarefas existentes.
+- `database.sql`: estrutura das tabelas de usuários, tarefas e sessão.
+- `banco.js`: conexão SQLite e operações do banco.
+- `index.html`: tela de login e agenda.
 
-Para configurar o banco:
+O arquivo SQLite é criado automaticamente no primeiro acesso e salvo no IndexedDB do navegador. A biblioteca sql.js executa o SQL no próprio navegador, sem precisar de servidor ou conta de banco de dados.
 
-1. Abra o projeto usado no `index.html` no painel do Supabase.
-2. Entre em SQL Editor, crie uma consulta, cole o conteúdo da migração e execute.
-3. Confira se a tabela `tarefas` apareceu no Table Editor e se a autenticação por e-mail está habilitada.
+## Como usar
 
-O endereço do projeto e a chave pública já ficam no `index.html`. Não coloque chaves secretas ou senhas do banco nesse arquivo.
+Abra o site pelo GitHub Pages, crie um perfil local e adicione suas tarefas. Ao atualizar a página, a sessão e as tarefas continuam salvas. Use o botão Sair para encerrar a sessão.
 
-## Teste
+Para rodar no computador, sirva a pasta por um servidor HTTP local (por exemplo, Live Server), em vez de abrir o HTML diretamente.
 
-Abra o site, crie uma conta e confirme o e-mail, se necessário. Adicione uma tarefa, edite, conclua e recarregue a página. Entre com outra conta para conferir se as tarefas permanecem separadas.
+O perfil não é uma conta online. Os dados não sincronizam entre dispositivos e não são criptografados; a senha fica armazenada como hash com salt. Não use senhas de outros serviços. Se os dados do site forem apagados pelo navegador, os perfis e tarefas serão removidos. As contas e tarefas do sistema anterior não são importadas automaticamente.
+
+A biblioteca SQLite é carregada do CDN cdnjs (sql.js 1.13.0).
